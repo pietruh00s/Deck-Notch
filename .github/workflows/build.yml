@@ -1,0 +1,40 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit -p .
+      - run: npm run build
+      - run: python3 -m py_compile main.py defaults/notch_overlay.py
+      - name: Pack plugin
+        run: |
+          mkdir -p out/deck-notch/dist
+          cp dist/index.js out/deck-notch/dist/
+          cp main.py plugin.json package.json LICENSE defaults/notch_overlay.py out/deck-notch/
+          cd out && zip -r deck-notch.zip deck-notch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deck-notch
+          path: out/deck-notch.zip
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/deck-notch.zip
+          generate_release_notes: true

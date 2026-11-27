@@ -1,0 +1,11 @@
+{
+  "name": "Deck Notch",
+  "author": "Piotr",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": ["overlay", "fps", "battery", "tdp"],
+    "description": "Notch overlay with FPS, frame generation, TDP, battery and clock.",
+    "image": "https://opengraph.githubassets.com/1/SteamDeckHomebrew/decky-loader"
+  }
+}
