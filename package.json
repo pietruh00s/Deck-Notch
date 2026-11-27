@@ -1,6 +1,6 @@
 {
   "name": "deck-notch",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Notch overlay with FPS, frame generation, TDP, battery and clock for Steam Deck",
   "type": "module",
   "scripts": {

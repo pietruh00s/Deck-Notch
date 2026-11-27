@@ -262,8 +262,9 @@ function Content() {
             <PanelSectionRow>
               <DropdownItem
                 label="Generowanie klatek"
-                description="FSR 3 / DLSS FG / Lossless Scaling – mnożnik ustawiony w grze"
+                description="Auto: odczyt z decky-lsfg-vk. FSR 3 / DLSS FG: ustaw mnożnik ręcznie"
                 rgOptions={[
+                  { data: 0, label: "Auto (lsfg-vk)" },
                   { data: 1, label: "Wyłączone" },
                   { data: 2, label: "2x" },
                   { data: 3, label: "3x" },
@@ -273,7 +274,7 @@ function Content() {
                 onChange={(o) => update({ fg_multiplier: o.data })}
               />
             </PanelSectionRow>
-            {s.fg_multiplier > 1 && (
+            {s.fg_multiplier !== 1 && (
               <PanelSectionRow>
                 <ToggleField label="Pokaż FPS bazowy i FG osobno" checked={s.show_fg}
                   onChange={(v) => update({ show_fg: v })} />

@@ -35,7 +35,7 @@ DEFAULTS = {
     "multicolor": True,       # per-section label colours like the reference design
     "show_fps": True,
     "show_fg": True,
-    "fg_multiplier": 1,       # 1 = off, 2/3/4 = frame generation factor
+    "fg_multiplier": 0,       # 0 = auto (lsfg-vk), 1 = off, 2/3/4 = frame generation factor
     "show_tdp": True,
     "show_tdp_cap": False,
     "show_battery": True,
@@ -91,12 +91,14 @@ class FpsState:
         self.lock = threading.Lock()
         self.samples = deque()   # (monotonic_ts, frametime_ns)
         self.fsr = False
+        self.pid = 0
 
-    def add(self, ft_ns, fsr):
+    def add(self, ft_ns, fsr, pid):
         now = time.monotonic()
         with self.lock:
             self.samples.append((now, ft_ns))
             self.fsr = fsr
+            self.pid = pid
             while self.samples and now - self.samples[0][0] > 1.0:
                 self.samples.popleft()
 
@@ -178,7 +180,51 @@ def fps_reader(msg_type):
             app_ft = int.from_bytes(raw[16:24], "little")
             fsr = raw[24] != 0
             if 0 < app_ft < NO_VALUE and app_ft < 2_000_000_000:
-                fps_state.add(app_ft, fsr)
+                fps_state.add(app_ft, fsr, int.from_bytes(raw[12:16], "little"))
+
+
+# --------------------------------------------------------------------------- lsfg-vk (Lossless Scaling) auto-detect
+
+class Lsfg:
+    """Reads the frame-gen multiplier of the focused game from lsfg-vk's conf.toml (as written by decky-lsfg-vk)."""
+
+    def __init__(self):
+        self.pid, self.checked, self.mult = 0, 0.0, 1
+
+    def multiplier(self, pid):
+        now = time.monotonic()
+        if pid != self.pid or now - self.checked > 5:
+            self.pid, self.checked = pid, now
+            self.mult = self._detect(pid) if pid else 1
+        return self.mult
+
+    @staticmethod
+    def _detect(pid):
+        try:
+            with open(f"/proc/{pid}/maps") as f:
+                if "lsfg-vk" not in f.read():
+                    return 1  # layer not loaded -> frame generation not active
+            with open(f"/proc/{pid}/environ", "rb") as f:
+                env = dict(kv.split(b"=", 1) for kv in f.read().split(b"\0") if b"=" in kv)
+        except OSError:
+            return 1
+        env = {k.decode(errors="replace"): v.decode(errors="replace") for k, v in env.items()}
+        path = env.get("LSFGVK_CONFIG") or os.path.expanduser("~/.config/lsfg-vk/conf.toml")
+        try:
+            import tomllib
+            with open(path, "rb") as f:
+                profiles = tomllib.load(f).get("profile", [])
+        except (OSError, ValueError, ImportError):
+            return 2  # layer is active but config unreadable: lsfg-vk default
+        want_name = env.get("LSFGVK_PROFILE")
+        ids = {env.get(k) for k in ("SteamAppId", "SteamGameId", "STEAM_COMPAT_APP_ID")} - {None, ""}
+        for p in profiles:
+            if (want_name and p.get("name") == want_name) or ids & {str(a) for a in p.get("active_in", [])}:
+                return max(1, int(p.get("multiplier", 2)))
+        return 2
+
+
+lsfg = Lsfg()
 
 
 # --------------------------------------------------------------------------- battery / TDP / clock
@@ -469,7 +515,7 @@ class Notch:
         sections = []
         fps, fsr = data["fps"]
         if st["show_fps"]:
-            mult = int(st.get("fg_multiplier") or 1)
+            mult = int(st.get("fg_multiplier") or 0) or data["lsfg_mult"]
             if mult > 1 and st["show_fg"]:
                 base = fps / mult if fps else None
                 sections.append([("label", "FPS", "fps"), ("value", f"{base:.0f}" if base else "--", "fps"),
@@ -610,7 +656,8 @@ def main():
             last_bat = now
         with settings_lock:
             st = dict(settings)
-        data = {"fps": fps_state.fps(), "tdp": tdp.sample(), "bat": bat_data}
+        data = {"fps": fps_state.fps(), "tdp": tdp.sample(), "bat": bat_data,
+                "lsfg_mult": lsfg.multiplier(fps_state.pid) if not st["fg_multiplier"] else 1}
         try:
             notch.pump_events()
             notch.render(st, data)

@@ -20,7 +20,7 @@ DEFAULTS = {
     "multicolor": True,
     "show_fps": True,
     "show_fg": True,
-    "fg_multiplier": 1,
+    "fg_multiplier": 0,
     "show_tdp": True,
     "show_tdp_cap": False,
     "show_battery": True,
