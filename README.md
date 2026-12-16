@@ -1,5 +1,7 @@
 # Deck Notch
 
+![Deck Notch](assets/banner.png)
+
 A [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader) plugin for the Steam Deck. It shows a
 floating "notch" bar at the top of the screen while you play:
 

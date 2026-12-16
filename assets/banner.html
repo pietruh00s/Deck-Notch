@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- Source of assets/banner.png. Render: msedge --headless --screenshot=banner.png --window-size=1280,640 banner.html -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    background: radial-gradient(900px 500px at 78% 40%, #12304d 0%, #0b0f17 60%), #0b0f17;
+    font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+    color: #fff;
+    position: relative;
+  }
+  .text { position: absolute; left: 80px; top: 0; bottom: 0; width: 450px;
+          display: flex; flex-direction: column; justify-content: center; }
+  .eyebrow { font-size: 18px; font-weight: 600; letter-spacing: .04em; color: #1a9fff; margin-bottom: 14px; }
+  h1 { font-size: 76px; line-height: 1; margin: 0 0 22px; font-weight: 800; letter-spacing: -.02em; }
+  p { font-size: 22px; line-height: 1.4; color: #b8c2cc; margin: 0 0 30px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { font-size: 16px; font-weight: 600; padding: 7px 14px; border-radius: 999px;
+          background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); color: #dcdedf; }
+  .device { position: absolute; left: 560px; top: 118px; width: 660px; height: 412px;
+            border-radius: 28px; padding: 16px; background: #1a1d23; box-sizing: border-box;
+            box-shadow: 0 30px 80px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.08); }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 14px; overflow: hidden; }
+  .screen svg { display: block; }
+  .notch { position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+           display: flex; align-items: center; gap: 16px; white-space: nowrap;
+           padding: 8px 18px; border-radius: 18px; background: rgba(11,15,23,.82);
+           box-shadow: 0 4px 18px rgba(0,0,0,.35); }
+  .s { display: flex; align-items: baseline; gap: 5px; }
+  .l { font-size: 14px; font-weight: 700; }
+  .v { font-size: 17px; font-weight: 700; }
+  .u { font-size: 10px; font-weight: 700; opacity: .75; align-self: flex-start; margin-top: 2px; }
+  .bat { width: 22px; height: 11px; border: 1.5px solid #ffd25a; border-radius: 3px; position: relative;
+         align-self: center; margin-right: 4px; }
+  .bat::before { content: ""; position: absolute; left: 2px; top: 2px; bottom: 2px; width: 72%; background: #3ddc84; border-radius: 1px; }
+  .bat::after { content: ""; position: absolute; right: -4px; top: 2.5px; width: 2px; height: 5px; background: #ffd25a; border-radius: 1px; }
+</style>
+</head>
+<body>
+  <div class="text">
+    <div class="eyebrow">DECKY LOADER PLUGIN</div>
+    <h1>Deck Notch</h1>
+    <p>A compact in-game overlay for Steam Deck.<br>Every stat you need, out of the way.</p>
+    <div class="chips">
+      <span class="chip">FPS + frame gen</span>
+      <span class="chip">TDP</span>
+      <span class="chip">Battery</span>
+      <span class="chip">Clock</span>
+    </div>
+  </div>
+
+  <div class="device">
+    <div class="screen">
+      <!-- stylised game scene -->
+      <svg width="628" height="380" viewBox="0 0 628 380">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2f6fb8"/><stop offset=".6" stop-color="#7fb6e6"/><stop offset="1" stop-color="#f3c98b"/>
+          </linearGradient>
+          <radialGradient id="sun" cx=".72" cy=".55" r=".35">
+            <stop offset="0" stop-color="#fff4d6" stop-opacity=".95"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="628" height="380" fill="url(#sky)"/>
+        <rect width="628" height="380" fill="url(#sun)"/>
+        <path d="M0 250 L90 190 L170 235 L260 170 L350 228 L440 180 L540 232 L628 196 L628 380 L0 380Z" fill="#4c6f8f" opacity=".7"/>
+        <path d="M0 290 Q120 250 230 282 T460 270 T628 262 L628 380 L0 380Z" fill="#355a3c"/>
+        <path d="M0 330 Q160 300 320 326 T628 318 L628 380 L0 380Z" fill="#24402a"/>
+        <g fill="#d99a2b">
+          <circle cx="520" cy="250" r="44"/><circle cx="560" cy="270" r="36"/><circle cx="488" cy="276" r="30"/>
+        </g>
+        <g fill="#e8b34a"><circle cx="530" cy="236" r="26"/><circle cx="570" cy="252" r="20"/></g>
+        <rect x="524" y="282" width="8" height="48" fill="#3a2a1c"/>
+        <g fill="#1d3523">
+          <path d="M70 330 L95 250 L120 330Z"/><path d="M110 335 L132 268 L154 335Z"/><path d="M30 335 L48 280 L66 335Z"/>
+        </g>
+      </svg>
+
+      <div class="notch">
+        <span class="s"><span class="l" style="color:#3ddc84">FPS</span><span class="v">48</span></span>
+        <span class="s"><span class="l" style="color:#c38bff">FG</span><span class="v">96</span><span class="u">2x</span></span>
+        <span class="s"><span class="l" style="color:#1a9fff">TDP</span><span class="v">11.4</span><span class="u">W</span></span>
+        <span class="s"><span class="bat"></span><span class="v">78</span><span class="u">%</span><span class="v">2:14</span><span class="u">h</span></span>
+        <span class="s"><span class="v" style="color:#dfe7ef">14:32</span></span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
