@@ -2,6 +2,10 @@
 
 ![Deck Notch](assets/banner.png)
 
+[![License](https://img.shields.io/badge/license-BSD--3--Clause-0a7bd8?style=for-the-badge&labelColor=555)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/pietruh00s/Deck-Notch?style=for-the-badge&label=release&color=0a7bd8&labelColor=555)](https://github.com/pietruh00s/Deck-Notch/releases/latest)
+[![Buy me a coffee](https://img.shields.io/badge/buy%20me%20a%20coffee-ffdd00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/piotrosika)
+
 A [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader) plugin for the Steam Deck. It shows a
 floating "notch" bar at the top of the screen while you play:
 
@@ -55,6 +59,12 @@ On Windows, `./package.ps1` builds and packs `out/deck-notch.zip`. GitHub Action
 every push and attaches it to a release when a `v*` tag is pushed.
 
 Logs on the Deck: `~/homebrew/logs/deck-notch/`.
+
+## Support
+
+If Deck Notch makes your sessions on the Deck nicer, you can buy me a coffee ☕
+
+<a href="https://buymeacoffee.com/piotrosika"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="48"></a>
 
 ## License
 
